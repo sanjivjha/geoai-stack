@@ -1,0 +1,14 @@
+# Prices, costs, and financial assumptions for the Chennai case study.
+#
+# Each entry has a value, a unit, and either a source (document or price page, date, URL) or
+# the label "illustrative". Cloud prices change often: record the region, the date checked,
+# and the price page. Illustrative values are round teaching assumptions; the book marks
+# every figure that depends on one.
+#
+#   <key>:
+#     value: <number>
+#     unit: <e.g. USD/hour, USD/GB-month>
+#     source: "<price page or document, region, URL>"   # or label: illustrative
+#     checked: <YYYY-MM-DD>
+
+parameters: {}

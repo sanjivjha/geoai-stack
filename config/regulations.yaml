@@ -1,0 +1,61 @@
+# Policy, licensing, and regulatory parameters used by the companion notebooks.
+#
+# Nothing in a notebook or in the book's prose hard-codes a policy value: India's geospatial
+# guidelines, Digital Personal Data Protection (DPDP) Act rules, data-residency requirements,
+# and data and model license terms. Code reads them from this file, so a change means a new
+# entry here, not a reprint.
+#
+#   <parameter_key>:
+#     value: <number, string, or list>
+#     unit: <unit, or "none">
+#     description: <one line in plain English>
+#     source:
+#       issuer: <e.g. a ministry, a space agency, a model publisher>
+#       document: <notification, guideline, or license title, exactly as published>
+#       clause: <clause or section>
+#       url: <link to the published document>
+#     effective_from: <YYYY-MM-DD>
+#     effective_to: <YYYY-MM-DD, or null while in force>
+#     verified_on: <YYYY-MM-DD>
+#
+# When a rule changes, keep the old entry, set its effective_to, and add the new one with a
+# suffixed key. Values are entered only from the published document; unverified values do not
+# go in this file.
+
+parameters:
+  geospatial_threshold_horizontal_m:
+    value: 1
+    unit: m
+    description: On-site spatial accuracy threshold, horizontal; finer data must be stored and processed in India
+    source:
+      issuer: Department of Science and Technology, Government of India
+      document: Guidelines for acquiring and producing Geospatial Data and Geospatial Data Services including Maps
+      clause: "8(iv)(a)(1); storage and processing in India: 8(vii) and 8(ix)"
+      url: https://onlinemaps.surveyofindia.gov.in/GeospatialGuidelines.aspx
+    effective_from: 2021-02-15
+    effective_to: null
+    verified_on: 2026-12-17
+  geospatial_threshold_vertical_m:
+    value: 3
+    unit: m
+    description: On-site spatial accuracy threshold, vertical; finer data must be stored and processed in India
+    source:
+      issuer: Department of Science and Technology, Government of India
+      document: Guidelines for acquiring and producing Geospatial Data and Geospatial Data Services including Maps
+      clause: "8(iv)(a)(1); storage and processing in India: 8(vii) and 8(ix)"
+      url: https://onlinemaps.surveyofindia.gov.in/GeospatialGuidelines.aspx
+    effective_from: 2021-02-15
+    effective_to: null
+    verified_on: 2026-12-17
+  dpdp_rules_notified:
+    value: "2025-11-13"
+    unit: none
+    description: Gazette date of the Digital Personal Data Protection Rules, 2025; the platform keeps results at aggregate level
+    source:
+      issuer: Ministry of Electronics and Information Technology, Government of India
+      document: Digital Personal Data Protection Rules, 2025, G.S.R. 846(E)
+      clause: Rule 1 (commencement in phases)
+      url: https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf
+    effective_from: 2025-11-13
+    effective_to: null
+    verified_on: 2026-11-21   # gazette read for docs/research/ch01.md; PIB gives 14 November, the e-gazette upload date

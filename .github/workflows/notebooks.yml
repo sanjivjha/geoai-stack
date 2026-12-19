@@ -1,0 +1,24 @@
+name: notebooks
+on:
+  push:
+  pull_request:
+concurrency:
+  group: notebooks-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  execute:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.3.0
+      - run: uv sync --locked
+      - name: Download public data
+        run: |
+          shopt -s nullglob
+          for s in data/download_*.py; do uv run python "$s"; done
+      - name: Execute every notebook
+        run: |
+          shopt -s nullglob
+          for nb in notebooks/*.ipynb; do
+            uv run jupyter nbconvert --to notebook --execute --output-dir /tmp/executed "$nb"
+          done

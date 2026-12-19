@@ -1,0 +1,26 @@
+name: Chennai
+# Chennai, Tamil Nadu, India: the book's real case-study city (book-manuscript/docs/reference-city.md).
+# Public data only. Every value has a source and a checked date; nothing is written from memory.
+
+aoi:
+  # Greater Chennai Corporation plus the Ennore creek and Kamarajar Port, WGS 84 (EPSG:4326).
+  bbox: [80.13, 12.85, 80.36, 13.28]   # min_lon, min_lat, max_lon, max_lat
+  bbox_source: >-
+    Union of the bounds of OSM relation 1766358 (Chennai, admin_level 8, operator "Corporation of
+    Chennai", version 75, 2026-10-24) and OSM way 369454724 (Kamarajar Port Limited), rounded
+    outward to 0.01 degree. OpenStreetMap contributors, ODbL. book-manuscript/docs/research/ch01.md
+  checked: 2026-11-21
+  boundary_osm_relation: 1766358
+  crs_for_analysis: EPSG:32644        # WGS 84 / UTM zone 44N; justified in Chapter 2
+  h3_resolution: null                 # chosen in Chapter 2
+
+city:
+  gcc_area_km2: {value: 426, unit: km2, source: "Greater Chennai Corporation, Chennai Climate Action Plan (2023)", checked: 2026-11-21}
+  gcc_zones: {value: 15, unit: count, source: "Greater Chennai Corporation, Chennai Climate Action Plan (2023)", checked: 2026-11-21}
+  gcc_wards: {value: 200, unit: count, source: "Greater Chennai Corporation, Chennai Climate Action Plan (2023)", checked: 2026-11-21}
+
+data:
+  # Pinned so every reader gets the same numbers. Newer releases change counts slightly.
+  overture_release: "2026-11-18.0"
+  sentinel2_item: S2B_44PMV_20250213_0_L2A   # least cloudy 2025 scene of tile 44PMV (0.85% cloud), which covers the whole AOI
+  sentinel2_stac: https://earth-search.aws.element84.com/v1
